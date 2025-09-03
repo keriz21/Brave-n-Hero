@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Generator Gambar Warna Perjuangan</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+	</head>
+	<body class="bg-white text-gray-800 font-sans">
+		<div class="max-w-4xl mx-auto p-6">
+			<!-- Header -->
+			<h1 class="text-3xl font-bold text-center mb-6 text-[#F784C5]">
+				🎨 Generator Gambar 17 + 8
+			</h1>
+
+			<!-- Toggle Mode Section -->
+			<!-- <div
+				class="bg-gray-50 border rounded-2xl shadow-sm p-4 mb-6 flex flex-col items-center"
+			>
+				<div class="flex items-center gap-3">
+					<label class="font-medium">Mode Warna:</label>
+					<div class="relative inline-block w-16 align-middle select-none">
+						<input
+							type="checkbox"
+							id="colorModeToggle"
+							checked
+							class="peer hidden"
+						/>
+						<label
+							for="colorModeToggle"
+							class="block h-8 rounded-full cursor-pointer bg-[#000072] peer-checked:bg-[#1B602F] transition"
+						>
+							<span
+								class="absolute left-1 top-1 h-6 w-6 bg-white rounded-full shadow transition peer-checked:translate-x-8"
+							></span>
+						</label>
+					</div>
+				</div>
+				<p id="modeDescription" class="text-sm mt-2 text-gray-600">
+					Mode Custom: Pilih warna sesuai keinginan Anda
+				</p>
+			</div> -->
+
+			<!-- Upload Section -->
+			<div
+				id="uploadSection"
+				class="border-2 border-dashed border-[#F99FD2] rounded-2xl p-6 text-center cursor-pointer hover:bg-pink-50 transition mb-6"
+			>
+				<div class="text-4xl mb-2">📷</div>
+				<p class="text-gray-600">
+					Klik untuk memilih gambar atau drag & drop di sini
+				</p>
+				<input type="file" id="upload" accept="image/*" class="hidden" />
+				<button
+					onclick="openFileDialog()"
+					class="mt-4 px-4 py-2 rounded-xl bg-[#F784C5] text-white hover:bg-[#F99FD2] transition"
+				>
+					Pilih Gambar
+				</button>
+			</div>
+
+			<!-- Color Controls -->
+			<!-- <div class="grid md:grid-cols-2 gap-6 mb-6">
+				<div class="flex flex-col items-start p-4 border rounded-xl bg-gray-50">
+					<label class="mb-2 font-medium">🌙 Warna Gelap (Shadow)</label>
+					<div class="flex gap-2 items-center w-full">
+						<input
+							type="color"
+							id="darkcolor"
+							value="#222222"
+							class="w-12 h-12 border rounded cursor-pointer"
+						/>
+						<input
+							type="text"
+							id="darkHex"
+							value="#222222"
+							class="flex-1 border rounded px-2 py-1"
+						/>
+					</div>
+				</div>
+
+				<div class="flex flex-col items-start p-4 border rounded-xl bg-gray-50">
+					<label class="mb-2 font-medium">☀️ Warna Terang (Highlight)</label>
+					<div class="flex gap-2 items-center w-full">
+						<input
+							type="color"
+							id="lightcolor"
+							value="#ff69b4"
+							class="w-12 h-12 border rounded cursor-pointer"
+						/>
+						<input
+							type="text"
+							id="lightHex"
+							value="#ff69b4"
+							class="flex-1 border rounded px-2 py-1"
+						/>
+					</div>
+				</div>
+			</div> -->
+
+			<!-- Process Button -->
+			<div class="text-center mb-6">
+				<button
+					id="processBtn"
+					onclick="processImage()"
+					disabled
+					class="px-6 py-3 rounded-xl bg-[#1B602F] text-white font-semibold shadow hover:bg-[#165027] transition disabled:opacity-50"
+				>
+					✨ Proses Gambar
+				</button>
+			</div>
+
+			<!-- Image Container -->
+			<div id="imageContainer" class="grid md:grid-cols-2 gap-6 hidden">
+				<div class="border rounded-xl p-4 text-center">
+					<div class="font-semibold mb-2">Gambar Asli</div>
+					<canvas id="canvas" class="w-full border rounded"></canvas>
+				</div>
+				<div class="border rounded-xl p-4 text-center">
+					<div class="font-semibold mb-2">Hasil Dua Warna</div>
+					<img id="output" class="w-full border rounded mb-3" alt="Hasil" />
+					<button
+						onclick="downloadImage()"
+						class="px-4 py-2 rounded-xl bg-[#000072] text-white hover:bg-[#1B1B99] transition"
+					>
+						💾 Download
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<script src="script.js"></script>
+	</body>
+</html>
